@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CSS American Flag (table + CSS stars)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <table class="flag" role="img" aria-label="American flag">
+    <!-- Row 1: canton cell (rowspan=7) + stripe -->
+    <tr>
+      <td class="canton" rowspan="7">
+        <div class="star-grid" aria-hidden="true">
+          <!-- 9 rows of star formation: alternate 6 and 5 -->
+          <div class="sr six">
+            <div class="star"></div><div class="star"></div><div class="star"></div>
+            <div class="star"></div><div class="star"></div><div class="star"></div>
+          </div>
+          <div class="sr five">
+            <div class="star"></div><div class="star"></div><div class="star"></div>
+            <div class="star"></div><div class="star"></div>
+          </div>
+          <div class="sr six">
+            <div class="star"></div><div class="star"></div><div class="star"></div>
+            <div class="star"></div><div class="star"></div><div class="star"></div>
+          </div>
+          <div class="sr five">
+            <div class="star"></div><div class="star"></div><div class="star"></div>
+            <div class="star"></div><div class="star"></div>
+          </div>
+          <div class="sr six">
+            <div class="star"></div><div class="star"></div><div class="star"></div>
+            <div class="star"></div><div class="star"></div><div class="star"></div>
+          </div>
+          <div class="sr five">
+            <div class="star"></div><div class="star"></div><div class="star"></div>
+            <div class="star"></div><div class="star"></div>
+          </div>
+          <div class="sr six">
+            <div class="star"></div><div class="star"></div><div class="star"></div>
+            <div class="star"></div><div class="star"></div><div class="star"></div>
+          </div>
+          <div class="sr five">
+            <div class="star"></div><div class="star"></div><div class="star"></div>
+            <div class="star"></div><div class="star"></div>
+          </div>
+          <div class="sr six">
+            <div class="star"></div><div class="star"></div><div class="star"></div>
+            <div class="star"></div><div class="star"></div><div class="star"></div>
+          </div>
+        </div>
+      </td>
+
+      <td class="stripe red"></td>
+    </tr>
+
+    <!-- Rows 2–7 (canton is occupying the left column) -->
+    <tr><td class="stripe white"></td></tr>
+    <tr><td class="stripe red"></td></tr>
+    <tr><td class="stripe white"></td></tr>
+    <tr><td class="stripe red"></td></tr>
+    <tr><td class="stripe white"></td></tr>
+    <tr><td class="stripe red"></td></tr>
+
+    <!-- Rows 8–13: full-width stripes (no canton) -->
+    <tr><td class="stripe white" colspan="2"></td></tr>
+    <tr><td class="stripe red" colspan="2"></td></tr>
+    <tr><td class="stripe white" colspan="2"></td></tr>
+    <tr><td class="stripe red" colspan="2"></td></tr>
+    <tr><td class="stripe white" colspan="2"></td></tr>
+    <tr><td class="stripe red" colspan="2"></td></tr>
+  </table>
+</body>
+</html>

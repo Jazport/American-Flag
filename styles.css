@@ -1,0 +1,130 @@
+/* -- flag sizing / colors -- */
+:root{
+  --flag-width: 950px;      /* change to scale the entire flag */
+  --flag-height: calc(var(--flag-width) * 10 / 19); /* 10:19 is the common flag ratio */
+  --stripe-count: 13;
+  --stripe-height: calc(var(--flag-height) / var(--stripe-count));
+  --canton-height: calc(var(--stripe-height) * 7);   /* canton spans 7 stripes vertically */
+  --canton-width: calc(var(--flag-width) * 0.4);     /* approximate width for canton */
+  --red: #b22234;
+  --white: #ffffff;
+  --blue: #3c5aa6; /* deep blue similar to provided image background */
+}
+
+/* Reset layout */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* center on page */
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: #f0f2f5;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+}
+
+/* Table as flag container */
+.flag {
+  width: var(--flag-width);
+  height: var(--flag-height);
+  border-collapse: collapse;
+  table-layout: fixed;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  border: 1px solid rgba(0,0,0,0.15);
+}
+
+/* Stripe cells (right column when canton present) */
+.flag td.stripe {
+  width: calc(var(--flag-width) - var(--canton-width));
+  height: var(--stripe-height);
+}
+
+/* Full width stripes (rows 8-13) */
+.flag td[colspan="2"] {
+  width: var(--flag-width);
+}
+
+/* stripe colors (top stripe is red, then alternating) */
+.flag td.stripe.red { background: var(--red); }
+.flag td.stripe.white { background: var(--white); }
+
+/* Canton cell */
+.flag td.canton {
+  width: var(--canton-width);
+  height: var(--canton-height);
+  background: var(--blue);
+  vertical-align: top;
+  padding: 0;
+}
+
+/* star-grid sits inside the canton */
+.star-grid {
+  width: 100%;
+  height: 100%;
+  padding: calc(var(--canton-height) * 0.05) calc(var(--canton-width) * 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+}
+
+/* each star-row (9 rows total) */
+.star-grid .sr {
+  display: flex;
+  align-items: center;
+  /* keep star rows evenly spaced vertically */
+}
+
+/* six-star rows: distribute stars evenly */
+.star-grid .sr.six {
+  justify-content: space-between;
+}
+
+/* five-star rows: center five stars with equal spacing */
+.star-grid .sr.five {
+  justify-content: space-around;
+}
+
+/* individual star */
+.star {
+  /* star size adjusts to canton size */
+  width: calc(var(--canton-width) / 11);   /* approximate proportion */
+  height: calc(var(--canton-width) / 11);
+  background: var(--white);
+  /* create a 5-point star with clip-path */
+  clip-path: polygon(
+    50% 0%,
+    61% 35%,
+    98% 35%,
+    68% 57%,
+    79% 91%,
+    50% 70%,
+    21% 91%,
+    32% 57%,
+    2% 35%,
+    39% 35%
+  );
+  -webkit-clip-path: polygon(
+    50% 0%,
+    61% 35%,
+    98% 35%,
+    68% 57%,
+    79% 91%,
+    50% 70%,
+    21% 91%,
+    32% 57%,
+    2% 35%,
+    39% 35%
+  );
+  flex: 0 0 auto; /* prevent stretching */
+  transform: translateY(2%); /* slightly visually center the star within its box */
+  filter: drop-shadow(0 0 0 rgba(0,0,0,0)); /* keep crisp edges */
+}
+
+/* small responsive tweak: scale down flag if viewport is narrow */
+@media (max-width: 1000px) {
+  :root {
+    --flag-width: calc(100vw - 40px);
+  }
+}
